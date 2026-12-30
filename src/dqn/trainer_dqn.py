@@ -255,7 +255,7 @@ class TrainerDQN:
         }
 
     def get_online_network_weights(self):
-        return self._online_network.state_dict()
+        return {k: v.detach().cpu().clone() for k, v in self._online_network.state_dict().items()}
     
 
     def predict(self, obs):
