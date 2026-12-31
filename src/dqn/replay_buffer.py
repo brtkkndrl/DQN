@@ -44,8 +44,9 @@ class ReplayBufferDQNFramestack():
         )
 
         last_id = (self._replace_index-1)%self._capacity
-
-        framestack_ids[0] = last_id
+        
+        if not self._dones[last_id]:
+            framestack_ids[0] = last_id
 
         for i in range(1, self._frame_stack_size-1):
             prev_id = (framestack_ids[i-1] - 1) % self._capacity
