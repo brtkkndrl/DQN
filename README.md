@@ -37,7 +37,7 @@ This project implements a framework for training Deep Q-Networks with enhancemen
 
 ### Install package
 ```
-pip install git https://github.com/brtkkndrl/DQN.git
+pip install git+https://github.com/brtkkndrl/DQN.git
 ```
 
 ### Example training script:
